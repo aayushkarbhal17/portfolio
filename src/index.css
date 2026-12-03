@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy: #0D1821;
+  --color-slate: #344966;
+  --color-powder: #B4CDED;
+  --color-orange: #F28C38;
+  --color-black: #000000;
+  --color-white: #F5F5F5;
+
+  /* Theme variables - Dark Mode (Subtle dark green / charcoal background) */
+  --bg-color: #121d1c;
+  --surface-color: #1a2a29;
+  --surface-alt: #223735;
+  --surface-muted-blue: #344966;
+  --text-color: #B4CDED;
+  --heading-color: #F5F5F5;
+  --accent-color: #F28C38;
+  --border-color: #000000;
+  --muted-color: #7b9ab8;
+  --grid-border: rgba(180, 205, 237, 0.055);
+}
+
+[data-theme="light"] {
+  --bg-color: #cfdeee;
+  --surface-color: #FFFFFF;
+  --surface-alt: #e3edf7;
+  --surface-muted-blue: #344966;
+  --text-color: #0D1821;
+  --heading-color: #0D1821;
+  --accent-color: #F28C38;
+  --border-color: #000000;
+  --muted-color: #344966;
+  --grid-border: rgba(13, 24, 33, 0.075);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Universal cursor reset: Prevent OS pointer/hand cursor change on hover over buttons, links, or inputs */
+*,
+*::before,
+*::after,
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  cursor: none !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  *,
+  *::before,
+  *::after,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    cursor: auto !important;
+  }
+
+  [data-smooth-cursor="true"] {
+    display: none !important;
+  }
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Subtle square tile grid pattern covering the entire website edge-to-edge */
+.site-tile-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%23B4CDED' stroke-width='1' stroke-opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  background-repeat: repeat;
+}
+
+[data-theme="light"] .site-tile-grid {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%230D1821' stroke-width='1' stroke-opacity='0.075'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-color);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* Neobrutalist Button Base */
+.neo-btn {
+  border: 2px solid #000000;
+  box-shadow: 2.5px 2.5px 0px #000000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #000000;
+}
+.neo-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Continuous Seamless Infinite Marquee Ticker */
+@keyframes marquee-infinite-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-infinite-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-infinite-left var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-infinite-right var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* GitHub Contribution Grid Cells for GitHub Shooter */
+.github-cell {
+  background: rgba(180, 205, 237, 0.06);
+  border-radius: 3.5px;
+  min-width: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+[data-theme="light"] .github-cell {
+  background: rgba(13, 24, 33, 0.06);
+}
+
+.github-cell.level1 { background: #0e4429 !important; }
+.github-cell.level2 { background: #006d32 !important; }
+.github-cell.level3 { background: #26a641 !important; }
+.github-cell.level4 { background: #39d353 !important; }
+
+.github-cell.hit {
+  background: #F28C38 !important;
+  transform: scale(1.28);
+  box-shadow: 0 0 10px rgba(242, 140, 56, 0.7);
+}
