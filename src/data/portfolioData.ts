@@ -1,3 +1,5 @@
+import resumePdf from "../assets/Aayush_Resume.pdf";
+
 export interface ProjectTechUse {
   name: string;
   purpose: string;
@@ -51,7 +53,7 @@ export const PORTFOLIO_DATA = {
       "AI-powered Solutions",
       "robust backend systems",
     ],
-    resumeUrl: "#",
+    resumeUrl: resumePdf,
     email: "aayushkarbhal5@gmail.com",
     github: "https://github.com/aayushkarbhal17",
     linkedin: "https://www.linkedin.com/in/aayush-karbhal-41454a3a9/",
