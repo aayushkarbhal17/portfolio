@@ -136,7 +136,7 @@ export const PORTFOLIO_DATA = {
       title: "Tender AI",
       subtitle: "Enterprise Tender Management & Compliance Platform",
       category: "Enterprise SaaS & Applied AI",
-      videoUrl: "/images/legal.mp4",
+      videoUrl: "https://github.com/aayushkarbhal17/portfolio/releases/download/v1.0.0-media/legal.mp4",
       videoOrientation: "landscape",
       implementation: [
         "Architected a multi-tenant SaaS platform for tender management, document verification, and AI-assisted eligibility analysis.",

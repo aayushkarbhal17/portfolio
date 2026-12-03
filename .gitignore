@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Large/duplicate video files (legal.mp4 served via GitHub Release)
+public/images/legal.mp4
+src/assets/legal.mp4
+src/assets/logivison.mp4
